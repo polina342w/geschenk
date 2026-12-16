@@ -42,6 +42,10 @@ Im Admin-Bereich ein Profil mit der Kennung `nastya` und dem Anzeigenamen `На�
 
 Im Admin-Bereich ein Profil mit der Kennung `lesha` und dem Anzeigenamen `Лёша` anlegen. Das private Passwort wird ausschließlich dort eingegeben. Die russische Renovierungs-Neujahrsseite verwendet ein eigenes Bild auf Platz 1 mit Überschrift und Text.
 
+## Папа-Seite
+
+Im Admin-Bereich ein Profil mit der Kennung `papa` und dem Anzeigenamen `Папа` anlegen. Das private Passwort wird ausschließlich dort eingegeben. Die russische Vater-Tochter-Seite verwendet vier Bilder auf den Plätzen 1–4. Einleitung, großer Brief und Unterschrift können im Texteditor vollständig angepasst werden.
+
 ## Private Fotos
 
 In `gallery_images.image_url` sollte kein frei erreichbarer Bild-Link gespeichert werden, wenn die Fotos privat bleiben sollen. Die empfohlene Aufteilung ist:
