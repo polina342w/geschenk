@@ -19,7 +19,10 @@ Der gemeinsame Eingang fragt nur das Passwort ab. Jedes Profil braucht deshalb e
 2. „Neue persönliche Seite anlegen“ öffnen.
 3. Kennung `vera`, Anzeigename `Вера` und ein privates, nur der Empfängerin bekanntes Seitenpasswort eintragen.
 4. Anschließend im Bereich „Inhalt bearbeiten“ Überschrift, Einleitung, persönlichen Text und Unterschrift speichern.
-5. Für das große Bild eine Datei in den privaten Blob Store laden, im Admin-Bereich auswählen und als Hauptfoto speichern.
+5. Im Admin-Bereich unter „Fotos hochladen“ Bilder auswählen. Sie werden automatisch optimiert und ausschließlich im Ordner des ausgewählten Profils gespeichert.
+6. Das gewünschte Bild anschließend als Hauptfoto speichern.
+
+Neue Uploads liegen getrennt unter `profiles/<profil-id>-<kennung>/`. Die bereits vorhandenen Tim-Bilder bleiben unverändert und werden nur beim ursprünglichen Profil angezeigt.
 
 Das eingegebene Seitenpasswort wird nur als bcrypt-Hash in Neon gespeichert. Das Profil mit der Kennung `vera` wird nach der Anmeldung automatisch auf die eigene russische Neujahrsseite weitergeleitet. Alle anderen Profile behalten die bisherige Geburtstagsseite.
 
