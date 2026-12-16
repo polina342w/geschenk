@@ -46,6 +46,10 @@ Im Admin-Bereich ein Profil mit der Kennung `lesha` und dem Anzeigenamen `Лёш
 
 Im Admin-Bereich ein Profil mit der Kennung `papa` und dem Anzeigenamen `Папа` anlegen. Das private Passwort wird ausschließlich dort eingegeben. Die russische Vater-Tochter-Seite verwendet vier Bilder auf den Plätzen 1–4. Einleitung, großer Brief und Unterschrift können im Texteditor vollständig angepasst werden.
 
+## Бабушка-Seite
+
+Im Admin-Bereich ein Profil mit der Kennung `babushka` und dem Anzeigenamen `Бабушка` anlegen. Das private Passwort wird ausschließlich dort eingegeben. Die russische Reise-Seite am Comer See verwendet fünf eigene Bilder auf den Plätzen 1–5. Jedes Bild erhält eine eigene Überschrift und Beschreibung; auch der große persönliche Brief ist im Texteditor vollständig anpassbar.
+
 ## Private Fotos
 
 In `gallery_images.image_url` sollte kein frei erreichbarer Bild-Link gespeichert werden, wenn die Fotos privat bleiben sollen. Die empfohlene Aufteilung ist:
