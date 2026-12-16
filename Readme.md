@@ -34,6 +34,10 @@ Im Admin-Bereich eine neue persönliche Seite mit der Kennung `mama` und dem Anz
 
 Die bestehende Geburtstagsseite bleibt unverändert. Für die zusätzliche deutsche Neujahrsseite im Admin-Bereich ein neues Profil mit der Kennung `tim-newyear` und dem Anzeigenamen `Tim · Neujahr` erstellen. Das private Passwort wird ausschließlich dort eingegeben. Vier gemeinsame Fotos können auf die Plätze 1–4 gesetzt und jeweils mit Überschrift und Text versehen werden.
 
+## Настя-Seite
+
+Im Admin-Bereich ein Profil mit der Kennung `nastya` und dem Anzeigenamen `Настя` anlegen. Das private Passwort wird ausschließlich dort eingegeben. Die russische Pferde-Neujahrsseite verwendet zwei eigene Bilder auf den Plätzen 1–2, jeweils mit eigener Überschrift und eigenem Text.
+
 ## Private Fotos
 
 In `gallery_images.image_url` sollte kein frei erreichbarer Bild-Link gespeichert werden, wenn die Fotos privat bleiben sollen. Die empfohlene Aufteilung ist:
