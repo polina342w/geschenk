@@ -20,3 +20,4 @@
 @media(max-width:700px){.photo-upload{grid-template-columns:1fr}.photo-upload h2{font-size:32px}}
 .single-photo-profile .instructions,.single-photo-profile .save-bar{display:none}.single-photo-profile .blob-fields{display:none}.single-photo-profile .blob-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.single-photo-profile .blob-card{border:3px solid var(--white);box-shadow:0 0 0 1px var(--line)}.single-photo-profile .final-choice{margin-bottom:40px}
 @media(max-width:700px){.single-photo-profile .blob-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.four-photo-profile .final-choice{display:none}

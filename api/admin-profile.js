@@ -2,13 +2,10 @@ import {readAdminSession} from './_admin.js';
 import {database} from './_profile.js';
 
 const clean=(value,max)=>String(value||'').trim().slice(0,max);
-const defaults={
-  birthDateLabel:'С Новым годом!',
-  heroText:'Пусть новый год принесёт спокойствие, вдохновение и множество счастливых моментов.',
-  letterTitle:'Дорогая Вера,',
-  letterBody:'Здесь будет твоё личное новогоднее поздравление. Этот текст можно в любое время изменить в отдельном кабинете управления.',
-  signature:'от всего сердца'
-};
+function defaultsFor(username,displayName){
+  if(username==='mama')return{birthDateLabel:'С Новым годом!',heroText:'Пусть новый год будет тёплым, уютным и наполненным маленькими чудесами — как дом, в котором мурлычет любимый кот.',letterTitle:'Мамочка, с Новым годом!',letterBody:'Пусть в новом году у тебя будет как можно больше спокойных дней, добрых новостей и поводов улыбаться. Желаю тебе здоровья, лёгкости, вдохновения и исполнения самых тёплых желаний.\n\nСпасибо за твою заботу, терпение и любовь. Пусть дома всегда будет уютно, на сердце — спокойно, а рядом будут те, кто любит тебя всем сердцем.',signature:'С любовью'};
+  return{birthDateLabel:'С Новым годом!',heroText:'Пусть новый год принесёт спокойствие, вдохновение и множество счастливых моментов.',letterTitle:`Дорогая ${displayName},`,letterBody:'Здесь будет твоё личное новогоднее поздравление. Этот текст можно в любое время изменить в отдельном кабинете управления.',signature:'от всего сердца'};
+}
 
 export default async function handler(request,response){
   if(request.method!=='POST')return response.status(405).json({error:'Methode nicht erlaubt.'});
@@ -19,6 +16,7 @@ export default async function handler(request,response){
     if(action==='create'){
       const username=clean(request.body?.username,50).toLowerCase(),displayName=clean(request.body?.display_name,100),password=String(request.body?.password||'');
       if(!/^[a-z0-9_-]{2,50}$/.test(username)||!displayName||password.length<4||password.length>200)return response.status(400).json({error:'Name, Kennung oder Passwort ist ungültig.'});
+      const defaults=defaultsFor(username,displayName);
       const created=await sql`WITH new_user AS (INSERT INTO users (username,display_name,password_hash) VALUES (${username},${displayName},crypt(${password},gen_salt('bf'))) RETURNING id) INSERT INTO profiles (user_id,display_name,birth_date_label,hero_text,letter_title,letter_body,signature,hero_image_url) SELECT id,${displayName},${defaults.birthDateLabel},${defaults.heroText},${defaults.letterTitle},${defaults.letterBody},${defaults.signature},'' FROM new_user RETURNING user_id`;
       return response.status(201).json({ok:true,userId:created[0]?.user_id});
     }

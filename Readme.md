@@ -24,7 +24,11 @@ Der gemeinsame Eingang fragt nur das Passwort ab. Jedes Profil braucht deshalb e
 
 Neue Uploads liegen getrennt unter `profiles/<profil-id>-<kennung>/`. Die bereits vorhandenen Tim-Bilder bleiben unverändert und werden nur beim ursprünglichen Profil angezeigt.
 
-Das eingegebene Seitenpasswort wird nur als bcrypt-Hash in Neon gespeichert. Das Profil mit der Kennung `vera` wird nach der Anmeldung automatisch auf die eigene russische Neujahrsseite weitergeleitet. Alle anderen Profile behalten die bisherige Geburtstagsseite.
+Das eingegebene Seitenpasswort wird nur als bcrypt-Hash in Neon gespeichert. Die Kennungen `vera` und `mama` öffnen ihre jeweiligen russischen Neujahrsseiten; bestehende andere Profile behalten die bisherige Geburtstagsseite.
+
+## Mama-Seite anlegen
+
+Im Admin-Bereich eine neue persönliche Seite mit der Kennung `mama` und dem Anzeigenamen `Мама` erstellen. Das private Passwort wird nur dort eingegeben und nicht im Repository dokumentiert. Das Profil `mama` öffnet automatisch die russische Katzen-Neujahrsseite. In der profilbezogenen Fotoverwaltung können genau vier Bilder mit eigener Überschrift und eigenem Text auf die Plätze 1–4 gesetzt werden.
 
 ## Private Fotos
 
