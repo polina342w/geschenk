@@ -38,6 +38,10 @@ Die bestehende Geburtstagsseite bleibt unverändert. Für die zusätzliche deuts
 
 Im Admin-Bereich ein Profil mit der Kennung `nastya` und dem Anzeigenamen `Настя` anlegen. Das private Passwort wird ausschließlich dort eingegeben. Die russische Pferde-Neujahrsseite verwendet zwei eigene Bilder auf den Plätzen 1–2, jeweils mit eigener Überschrift und eigenem Text.
 
+## Лёша-Seite
+
+Im Admin-Bereich ein Profil mit der Kennung `lesha` und dem Anzeigenamen `Лёша` anlegen. Das private Passwort wird ausschließlich dort eingegeben. Die russische Renovierungs-Neujahrsseite verwendet ein eigenes Bild auf Platz 1 mit Überschrift und Text.
+
 ## Private Fotos
 
 In `gallery_images.image_url` sollte kein frei erreichbarer Bild-Link gespeichert werden, wenn die Fotos privat bleiben sollen. Die empfohlene Aufteilung ist:
