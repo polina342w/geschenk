@@ -30,6 +30,10 @@ Das eingegebene Seitenpasswort wird nur als bcrypt-Hash in Neon gespeichert. Die
 
 Im Admin-Bereich eine neue persönliche Seite mit der Kennung `mama` und dem Anzeigenamen `Мама` erstellen. Das private Passwort wird nur dort eingegeben und nicht im Repository dokumentiert. Das Profil `mama` öffnet automatisch die russische Katzen-Neujahrsseite. In der profilbezogenen Fotoverwaltung können genau vier Bilder mit eigener Überschrift und eigenem Text auf die Plätze 1–4 gesetzt werden.
 
+## Tims zusätzliche Neujahrsseite
+
+Die bestehende Geburtstagsseite bleibt unverändert. Für die zusätzliche deutsche Neujahrsseite im Admin-Bereich ein neues Profil mit der Kennung `tim-newyear` und dem Anzeigenamen `Tim · Neujahr` erstellen. Das private Passwort wird ausschließlich dort eingegeben. Vier gemeinsame Fotos können auf die Plätze 1–4 gesetzt und jeweils mit Überschrift und Text versehen werden.
+
 ## Private Fotos
 
 In `gallery_images.image_url` sollte kein frei erreichbarer Bild-Link gespeichert werden, wenn die Fotos privat bleiben sollen. Die empfohlene Aufteilung ist:
