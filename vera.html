@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071b26">
+  <title>Вера · С Новым годом!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/vera.css">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"></div><div id="snow" aria-hidden="true"></div>
+  <main id="vera-page" hidden>
+    <nav><a href="#top" class="logo"><span>V</span> доктор праздника</a><button id="logout" type="button">Закрыть <b>×</b></button></nav>
+    <header id="top" class="hero">
+      <div class="hero-copy">
+        <p class="kicker"><i></i><span id="date-label">С Новым годом!</span> · специально для Веры</p>
+        <h1>Вера,<br><em>2027</em> тебе<br>к лицу.</h1>
+        <p id="hero-text" class="lead">Пусть новый год принесёт спокойствие, вдохновение и множество счастливых моментов.</p>
+        <a href="#prescription" class="cta">Получить рецепт счастья <span>↓</span></a>
+      </div>
+      <div class="medical-art" aria-label="Новогодняя медицинская иллюстрация">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="cross">✚</div><div class="spark s1">✦</div><div class="spark s2">✦</div>
+        <div class="stethoscope"><span class="ear e1"></span><span class="ear e2"></span><i></i><b></b></div>
+        <div class="pulse"><span></span></div>
+        <div class="year-pill"><small>назначено</small><strong>2027</strong><small>365 дней чудес</small></div>
+      </div>
+    </header>
+
+    <section id="prescription" class="prescription">
+      <div class="section-label">01 · персональное назначение</div>
+      <article class="rx-card">
+        <div class="rx-head"><span>Rx</span><div><small>Пациент</small><b id="patient-name">Вера</b></div><div><small>Дата</small><b>01 / 01 / 2027</b></div></div>
+        <div class="rx-body"><h2 id="letter-title">Дорогая Вера,</h2><div id="letter-body"><p>Здесь будет твоё личное новогоднее поздравление. Этот текст можно в любое время изменить в отдельном кабинете управления.</p></div></div>
+        <div class="dosage"><span><b>Дозировка</b>Счастье — ежедневно</span><span><b>Курс</b>Весь год без перерыва</span><span><b>Побочные эффекты</b>Улыбка и вдохновение</span></div>
+        <div class="signature">С теплом, <em id="signature">от всего сердца</em> ♡</div>
+      </article>
+    </section>
+
+    <section class="vitals">
+      <div class="section-label">02 · прогноз на новый год</div>
+      <div class="vital-grid"><article><span>01</span><i>♥</i><h3>Сердце</h3><p>Пусть рядом будут люди, с которыми тепло и спокойно.</p></article><article><span>02</span><i>✦</i><h3>Энергия</h3><p>Пусть сил хватает и на большие мечты, и на маленькие радости.</p></article><article><span>03</span><i>+</i><h3>Баланс</h3><p>Пусть работа вдохновляет, а отдых действительно восстанавливает.</p></article></div>
+    </section>
+
+    <section class="photo-section">
+      <div class="photo-copy"><div class="section-label">03 · снимок счастливого года</div><h2>Главное —<br><em>сохранить момент.</em></h2><p>Здесь можно разместить одну особенную фотографию Веры. Она добавляется через отдельный кабинет управления.</p></div>
+      <figure id="photo-frame"><div class="photo-placeholder"><span>＋</span><b>Место для фотографии</b><small>один важный кадр</small></div><figcaption>Диагноз: впереди прекрасный год ✦</figcaption></figure>
+    </section>
+
+    <footer><span>Вера · 2027</span><p>Рецепт действителен круглый год</p><b>С Новым годом! ✚</b></footer>
+  </main>
+  <section id="loading" class="loading"><span>✚</span><p>Открываем персональное поздравление…</p></section>
+  <script src="/vera.js" defer></script>
+</body>
+</html>

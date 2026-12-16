@@ -1,0 +1,34 @@
+import {readAdminSession} from './_admin.js';
+import {database} from './_profile.js';
+
+const clean=(value,max)=>String(value||'').trim().slice(0,max);
+const defaults={
+  birthDateLabel:'С Новым годом!',
+  heroText:'Пусть новый год принесёт спокойствие, вдохновение и множество счастливых моментов.',
+  letterTitle:'Дорогая Вера,',
+  letterBody:'Здесь будет твоё личное новогоднее поздравление. Этот текст можно в любое время изменить в отдельном кабинете управления.',
+  signature:'от всего сердца'
+};
+
+export default async function handler(request,response){
+  if(request.method!=='POST')return response.status(405).json({error:'Methode nicht erlaubt.'});
+  if(!await readAdminSession(request))return response.status(401).json({error:'Admin-Anmeldung erforderlich.'});
+  const action=String(request.body?.action||'update');
+  try{
+    const sql=database();
+    if(action==='create'){
+      const username=clean(request.body?.username,50).toLowerCase(),displayName=clean(request.body?.display_name,100),password=String(request.body?.password||'');
+      if(!/^[a-z0-9_-]{2,50}$/.test(username)||!displayName||password.length<4||password.length>200)return response.status(400).json({error:'Name, Kennung oder Passwort ist ungültig.'});
+      const created=await sql`WITH new_user AS (INSERT INTO users (username,display_name,password_hash) VALUES (${username},${displayName},crypt(${password},gen_salt('bf'))) RETURNING id) INSERT INTO profiles (user_id,display_name,birth_date_label,hero_text,letter_title,letter_body,signature,hero_image_url) SELECT id,${displayName},${defaults.birthDateLabel},${defaults.heroText},${defaults.letterTitle},${defaults.letterBody},${defaults.signature},'' FROM new_user RETURNING user_id`;
+      return response.status(201).json({ok:true,userId:created[0]?.user_id});
+    }
+    const userId=Number(request.body?.userId),displayName=clean(request.body?.display_name,100),birthDateLabel=clean(request.body?.birth_date_label,120),heroText=clean(request.body?.hero_text,1000),letterTitle=clean(request.body?.letter_title,220),letterBody=clean(request.body?.letter_body,8000),signature=clean(request.body?.signature,160),password=String(request.body?.password||'');
+    if(!Number.isInteger(userId)||!displayName)return response.status(400).json({error:'Profil ist ungültig.'});
+    if(password&&(password.length<4||password.length>200))return response.status(400).json({error:'Das neue Passwort muss mindestens 4 Zeichen haben.'});
+    const updated=await sql`UPDATE profiles SET display_name=${displayName},birth_date_label=${birthDateLabel},hero_text=${heroText},letter_title=${letterTitle},letter_body=${letterBody},signature=${signature} WHERE user_id=${userId} RETURNING user_id`;
+    if(!updated[0])return response.status(404).json({error:'Profil nicht gefunden.'});
+    await sql`UPDATE users SET display_name=${displayName} WHERE id=${userId}`;
+    if(password)await sql`UPDATE users SET password_hash=crypt(${password},gen_salt('bf')) WHERE id=${userId}`;
+    return response.status(200).json({ok:true});
+  }catch(error){console.error(error);if(error?.code==='23505')return response.status(409).json({error:'Diese Kennung gibt es bereits.'});return response.status(500).json({error:'Profil konnte nicht gespeichert werden.'})}
+}

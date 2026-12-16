@@ -6,6 +6,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/admin.css">
+  <link rel="stylesheet" href="/admin-editor.css">
 </head>
 <body>
   <main>
@@ -16,10 +17,12 @@
     <section id="admin-panel" class="admin-panel" hidden>
       <header><div><div class="eyebrow">private blob + neon</div><h1>Фотографии подарка</h1></div><button id="admin-logout" class="quiet-button" type="button">Выйти</button></header>
       <div class="toolbar"><label for="profile-select">Страница</label><select id="profile-select"></select><button id="refresh-blobs" class="quiet-button" type="button">Обновить файлы</button></div>
+      <details class="new-profile"><summary>＋ Neue persönliche Seite anlegen</summary><form id="new-profile-form"><label>Kennung (für Vera: vera)<input name="username" value="vera" required pattern="[a-z0-9_-]{2,50}"></label><label>Anzeigename<input name="display_name" value="Вера" required></label><label>Privates Passwort<input name="password" type="password" placeholder="Nicht im Repository speichern" minlength="4" required autocomplete="new-password"></label><button type="submit">Seite anlegen <span>↗</span></button><p id="new-profile-message" class="success" role="status"></p></form></details>
+      <section class="content-editor"><div><div class="eyebrow">Тексты выбранной страницы</div><h2>Inhalt bearbeiten</h2><p>Diese Texte erscheinen auf Veras Seite. Ein neues Passwort kann optional gesetzt werden.</p></div><form id="profile-form"><label>Name<input name="display_name" required maxlength="100"></label><label>Kleine Zeile oben<input name="birth_date_label" maxlength="120"></label><label>Einleitung<textarea name="hero_text" maxlength="1000"></textarea></label><label>Brief-Überschrift<input name="letter_title" maxlength="220"></label><label>Persönlicher Text<textarea name="letter_body" class="large" maxlength="8000"></textarea></label><label>Unterschrift<input name="signature" maxlength="160"></label><label>Neues Passwort (leer = unverändert)<input name="password" type="password" minlength="4" autocomplete="new-password"></label><button type="submit">Texte speichern <span>♡</span></button><p id="profile-message" class="success" role="status"></p></form></section>
       <div class="instructions"><b>Как пользоваться</b><span>Назначьте каждому фото место 1–10, напишите заголовок и маленький текст. Затем выберите финальную фотографию и сохраните.</span></div>
       <div id="global-error" class="error" role="alert"></div><div id="save-message" class="success" role="status"></div>
       <div id="blob-grid" class="blob-grid" aria-live="polite"></div>
-      <div class="final-choice"><label for="final-photo">Отдельная фотография рядом с Роналду</label><p>Она не занимает место в галерее 1–10. Загрузи одиннадцатое фото в Blob, оставь для него «Не использовать» и выбери его здесь.</p><select id="final-photo"><option value="">Не выбрана</option></select><button id="save-final-photo" type="button">Сохранить только это фото <span>↗</span></button><div id="final-photo-message" class="final-photo-message" role="status"></div></div>
+      <div class="final-choice"><label for="final-photo">Главная отдельная фотография</label><p>Для страницы Веры это единственная большая фотография. Загрузи фото в Blob, оставь для него «Не использовать» и выбери его здесь.</p><select id="final-photo"><option value="">Не выбрана</option></select><button id="save-final-photo" type="button">Сохранить только это фото <span>↗</span></button><div id="final-photo-message" class="final-photo-message" role="status"></div></div>
       <div class="save-bar"><span id="selection-count">0 фотографий</span><button id="save-gallery" type="button">Сохранить в Neon <span>♡</span></button></div>
     </section>
   </main>

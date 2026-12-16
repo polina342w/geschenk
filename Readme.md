@@ -13,6 +13,16 @@ Die Zugangsdaten gehören ausschließlich in die geschützten Environment Variab
 
 Der gemeinsame Eingang fragt nur das Passwort ab. Jedes Profil braucht deshalb ein eigenes Passwort; darüber wird nach dem Öffnen die richtige persönliche Seite ausgewählt.
 
+## Vera-Seite anlegen und bearbeiten
+
+1. Nach dem Deployment `/admin.html` öffnen und mit dem separaten Admin-Passwort anmelden.
+2. „Neue persönliche Seite anlegen“ öffnen.
+3. Kennung `vera`, Anzeigename `Вера` und ein privates, nur der Empfängerin bekanntes Seitenpasswort eintragen.
+4. Anschließend im Bereich „Inhalt bearbeiten“ Überschrift, Einleitung, persönlichen Text und Unterschrift speichern.
+5. Für das große Bild eine Datei in den privaten Blob Store laden, im Admin-Bereich auswählen und als Hauptfoto speichern.
+
+Das eingegebene Seitenpasswort wird nur als bcrypt-Hash in Neon gespeichert. Das Profil mit der Kennung `vera` wird nach der Anmeldung automatisch auf die eigene russische Neujahrsseite weitergeleitet. Alle anderen Profile behalten die bisherige Geburtstagsseite.
+
 ## Private Fotos
 
 In `gallery_images.image_url` sollte kein frei erreichbarer Bild-Link gespeichert werden, wenn die Fotos privat bleiben sollen. Die empfohlene Aufteilung ist:
